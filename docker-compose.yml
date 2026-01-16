@@ -1,0 +1,27 @@
+services:
+  llm_service:
+    build:
+      context: ./backend/llm_service
+    environment:
+      - APP_NAME=llm-service
+      - APP_ENV=local
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8001
+      - APP_LOG_LEVEL=INFO
+      - APP_CORS_ORIGINS=*
+    ports:
+      - "8001:8001"
+
+  market_service:
+    build:
+      context: ./backend/market_service
+    environment:
+      - APP_NAME=market-service
+      - APP_ENV=local
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8002
+      - APP_LOG_LEVEL=INFO
+      - APP_CORS_ORIGINS=*
+    ports:
+      - "8002:8002"
+
